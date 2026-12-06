@@ -1,312 +1,268 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vignesh Neelamegan</title>
+<meta name="description" content="Vignesh Neelamegan: Business Analyst and Senior Product Owner with 14+ years in pharma, healthcare, logistics and regulatory technology. Based in Stevenage, UK.">
+<meta property="og:title" content="Vignesh Neelamegan: Business Analyst &amp; Product Owner">
+<meta property="og:description" content="I solve business problems, optimise the processes behind them, and build the products that make the fix stick.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vigneshneelamegan.com">
+<meta property="og:image" content="https://vigneshneelamegan.com/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Layout concept: a "process & outcome" throughline — a connecting rail with
+     numbered nodes runs down the left of every section, and each role is told
+     as Problem -> Approach -> Outcome (a BA's own case-study shape) instead of
+     a flat bullet list. Problem = neutral, Approach = accent blue, Outcome =
+     accent green, reused consistently from the hero diagram through every
+     role and the headline stats. */
   :root {
-    --bg: #F5F8FA;
-    --surface: #FFFFFF;
-    --surface-2: #EFF4F7;
-    --ink: #0B1F3A;
-    --ink-muted: #51607A;
-    --ink-soft: #7A879C;
-    --accent: #0D9488;
-    --accent-ink: #0B1F3A;
-    --accent-soft: #D9F5F1;
-    --border: #E1E8ED;
-    --navy-deep: #071627;
-    --navy-deep-2: #0C2A44;
-    --chip-bg: #EEF2F6;
-    --shadow: 0 1px 2px rgba(11,31,58,0.04), 0 8px 24px rgba(11,31,58,0.06);
+    color-scheme: light;
+    --paper: #F7F8F7;
+    --paper-raised: #FFFFFF;
+    --ink: #14181C;
+    --ink-soft: #4C5560;
+    --ink-faint: #8B95A0;
+    --line: #DCE1E5;
+    --accent: #2F63E3;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #E7EEFC;
+    --outcome: #15905F;
+    --outcome-soft: #E1F3EB;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0A1420;
-      --surface: #101C2C;
-      --surface-2: #0D1826;
-      --ink: #EEF3F8;
-      --ink-muted: #A7B4C6;
-      --ink-soft: #7F8CA0;
-      --accent: #2DD4BF;
-      --accent-ink: #04211E;
-      --accent-soft: rgba(45,212,191,0.14);
-      --border: #223047;
-      --navy-deep: #05101C;
-      --navy-deep-2: #0A2036;
-      --chip-bg: #16233559;
-      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+      color-scheme: dark;
+      --paper: #12161B;
+      --paper-raised: #181D23;
+      --ink: #ECEFF2;
+      --ink-soft: #AAB4BD;
+      --ink-faint: #707A84;
+      --line: #2B323A;
+      --accent: #7B9FF2;
+      --accent-ink: #0B1320;
+      --accent-soft: rgba(123,159,242,0.14);
+      --outcome: #51C98D;
+      --outcome-soft: rgba(81,201,141,0.14);
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0A1420;
-    --surface: #101C2C;
-    --surface-2: #0D1826;
-    --ink: #EEF3F8;
-    --ink-muted: #A7B4C6;
-    --ink-soft: #7F8CA0;
-    --accent: #2DD4BF;
-    --accent-ink: #04211E;
-    --accent-soft: rgba(45,212,191,0.14);
-    --border: #223047;
-    --navy-deep: #05101C;
-    --navy-deep-2: #0A2036;
-    --chip-bg: #16233559;
-    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    color-scheme: dark;
+    --paper: #12161B;
+    --paper-raised: #181D23;
+    --ink: #ECEFF2;
+    --ink-soft: #AAB4BD;
+    --ink-faint: #707A84;
+    --line: #2B323A;
+    --accent: #7B9FF2;
+    --accent-ink: #0B1320;
+    --accent-soft: rgba(123,159,242,0.14);
+    --outcome: #51C98D;
+    --outcome-soft: rgba(81,201,141,0.14);
   }
-
-  /* ---------- Motion: reveal-on-scroll + micro-interactions ---------- */
-  html { scroll-behavior: smooth; }
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity .7s cubic-bezier(.16,.8,.24,1), transform .7s cubic-bezier(.16,.8,.24,1);
-    will-change: opacity, transform;
-  }
-  .reveal.is-visible { opacity: 1; transform: translateY(0); }
-
-  @keyframes glowDrift {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(-14px, 10px); }
-  }
-  .hero-glow.g1 { animation: glowDrift 15s ease-in-out infinite; }
-  .hero-glow.g2 { animation: glowDrift 19s ease-in-out infinite reverse; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .reveal { transition: none !important; opacity: 1 !important; transform: none !important; }
-    .hero-glow.g1, .hero-glow.g2 { animation: none !important; }
-  }
-
-  .btn { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-primary:hover { box-shadow: 0 10px 24px rgba(13,148,136,0.32); }
-  .btn-outline:hover { background: rgba(45,212,191,0.08); }
-  .btn-ghost:hover { background: rgba(255,255,255,0.08); }
-
-  .nav-links a { position: relative; }
-  .nav-links a::after {
-    content: ''; position: absolute; left: 0; right: 100%; bottom: -4px; height: 2px;
-    background: #6EE7D8; transition: right .25s ease;
-  }
-  .nav-links a:hover::after { right: 0; }
-
-  .hero-photo img { transition: transform .5s cubic-bezier(.16,.8,.24,1); }
-  .hero-photo img:hover { transform: scale(1.04); }
-
-  .stat { transition: background .25s ease, transform .25s ease; }
-  .stat:hover { background: var(--surface-2); transform: translateY(-2px); }
-
-  .pillar, .skill-group, .cred, .rec-card, .exp-item {
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-  }
-  .pillar:hover, .skill-group:hover {
-    transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow);
-  }
-  .exp-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 4px 8px rgba(11,31,58,0.06), 0 20px 36px rgba(11,31,58,0.12);
-    border-color: var(--accent);
-  }
-  .rec-card:hover { transform: translateY(-4px); box-shadow: 0 20px 36px rgba(11,31,58,0.12); }
-  .cred:hover { transform: translateX(2px); }
-
-  .chip { transition: background .2s ease, color .2s ease, transform .2s ease; }
-  .chip:hover { background: var(--accent-soft); color: var(--ink); transform: translateY(-1px); }
-
-  details.case summary { transition: color .2s ease; }
-  details.case summary:hover { color: var(--accent-ink); filter: brightness(1.15); }
 
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
   body {
-    background: var(--bg);
+    margin: 0;
+    background: var(--paper);
     color: var(--ink);
-    font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    line-height: 1.55;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    font-size: 15.5px;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, .display {
-    font-family: "Sora", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    text-wrap: balance;
-    letter-spacing: -0.01em;
-  }
+  img { max-width: 100%; }
+  h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; text-wrap: balance; letter-spacing: -0.01em; }
   a { color: inherit; }
+  .mono { font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace; }
   .wrap {
-    max-width: 1040px;
+    max-width: 1000px;
     margin-inline: auto;
-    padding-inline: 24px;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
   }
-  section { padding-block: 72px; }
-  @media (max-width: 640px) { section { padding-block: 48px; } }
+  section { padding-block: 60px; }
+  @media (max-width: 640px) { section { padding-block: 42px; } }
 
-  /* ---------- Nav ---------- */
-  .nav {
-    position: sticky;
-    top: env(safe-area-inset-top, 0px);
-    z-index: 40;
-    background: color-mix(in srgb, var(--navy-deep) 92%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+  /* ---------- Sticky nav ---------- */
+  .topnav {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--paper-raised); border-bottom: 1px solid var(--line);
   }
-  .nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 14px; gap: 16px; }
-  .nav-name { font-family: "Sora", sans-serif; font-weight: 700; font-size: 16px; color: #F5F8FA; white-space: nowrap; }
+  .topnav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 15px; }
+  .brand { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 15px; }
   .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
-  .nav-links a { font-size: 14px; font-weight: 500; color: #B9C8D9; text-decoration: none; }
-  .nav-links a:hover { color: #6EE7D8; }
-  @media (max-width: 560px) { .nav-links { display: none; } }
+  .nav-links a { font-size: 13.5px; font-weight: 500; text-decoration: none; color: var(--ink-soft); }
+  .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+  @media (max-width: 680px) { .nav-links { display: none; } }
 
   /* ---------- Hero ---------- */
-  .hero {
-    position: relative;
-    background: linear-gradient(120deg, var(--navy-deep) 0%, var(--navy-deep-2) 55%, var(--navy-deep) 100%);
-    color: #F5F8FA;
-    overflow: hidden;
-    padding-block: 88px 96px;
+  .hero { padding-block: 56px 44px; }
+  .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero-kicker { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--accent); font-weight: 600; margin-bottom: 18px; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(36px, 5.5vw, 52px); font-weight: 700; line-height: 1.06; margin: 0 0 14px; }
+  .hero-role { font-size: 17px; font-weight: 600; color: var(--ink); margin: 0 0 12px; max-width: 42ch; }
+  .hero-lede { font-size: 15.5px; color: var(--ink-soft); max-width: 48ch; margin: 0 0 24px; }
+
+  .flow-diagram { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+  .flow-node { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .flow-dot { width: 13px; height: 13px; border-radius: 50%; }
+  .flow-dot.problem { background: var(--ink-faint); }
+  .flow-dot.approach { background: var(--accent); }
+  .flow-dot.outcome { background: var(--outcome); }
+  .flow-node span { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.04em; color: var(--ink-faint); text-transform: uppercase; }
+  .flow-arrow { color: var(--ink-faint); font-size: 14px; margin-bottom: 18px; }
+
+  .hero-meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .meta-tag {
+    font-size: 12.5px; font-weight: 500; color: var(--ink-soft); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 12px;
   }
-  .hero-glow { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
-  .hero-glow.g1 { width: 460px; height: 460px; top: -200px; right: -100px; background: radial-gradient(circle, rgba(45,212,191,0.30) 0%, rgba(45,212,191,0) 70%); }
-  .hero-glow.g2 { width: 380px; height: 380px; bottom: -220px; left: -120px; background: radial-gradient(circle, rgba(56,189,248,0.16) 0%, rgba(56,189,248,0) 70%); }
-  .hero-flex { position: relative; z-index: 1; display: flex; align-items: center; gap: 56px; }
-  .hero-inner { max-width: 640px; }
-  .hero-photo { flex-shrink: 0; }
-  .hero-photo img {
-    width: 176px; height: 176px; border-radius: 50%; object-fit: cover;
-    border: 4px solid rgba(45,212,191,0.35);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
-  }
-  @media (max-width: 780px) {
-    .hero-flex { flex-direction: column-reverse; align-items: flex-start; gap: 22px; }
-    .hero-photo img { width: 112px; height: 112px; }
-  }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    color: #8FEFE1; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-    background: rgba(45,212,191,0.10); border: 1px solid rgba(45,212,191,0.35);
-    padding: 6px 14px; border-radius: 999px; margin-bottom: 22px;
-  }
-  .hero h1 { font-size: clamp(32px, 5vw, 46px); font-weight: 800; line-height: 1.12; margin: 0 0 16px; }
-  .hero h1 span { color: #6EE7D8; }
-  .hero p.lede { font-size: 18px; color: #C3D1E0; max-width: 560px; margin: 0 0 28px; }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
-  .pill {
-    font-size: 13px; font-weight: 500; color: #C3D1E0;
-    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-    padding: 7px 14px; border-radius: 999px;
-  }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+  .meta-tag--accent { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 15px; font-weight: 600; text-decoration: none;
-    padding: 12px 22px; border-radius: 10px; border: 1px solid transparent;
+    display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600;
+    text-decoration: none; padding: 11px 20px; border-radius: 7px; border: 1px solid var(--ink);
   }
-  .btn-primary { background: var(--accent); color: var(--accent-ink); }
-  .btn-ghost { background: transparent; color: #F5F8FA; border-color: rgba(255,255,255,0.28); }
-  .btn-outline { background: transparent; color: #8FEFE1; border-color: rgba(45,212,191,0.5); }
+  .btn-solid { background: var(--ink); color: var(--paper); }
+  .btn-solid:hover, .btn-solid:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-line { background: transparent; color: var(--ink); }
+  .btn-line:hover, .btn-line:focus-visible { border-color: var(--accent); color: var(--accent); }
 
-  /* ---------- Stat strip ---------- */
-  .stats {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    margin-top: -46px;
-    position: relative; z-index: 2;
-    box-shadow: var(--shadow);
+  .hero-figure { margin: 0; }
+  .hero-figure img {
+    width: 100%; max-width: 270px; aspect-ratio: 4/5; object-fit: cover; display: block;
+    border-radius: 14px; border: 1px solid var(--line);
   }
-  .stat { background: var(--surface); padding: 26px 20px; text-align: left; }
-  .stat .num { font-family: "Sora", sans-serif; font-weight: 800; font-size: 30px; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .stat .label { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
-  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .hero-figure figcaption {
+    font-size: 12.5px; color: var(--ink-faint); margin-top: 10px;
+  }
+  @media (max-width: 760px) { .hero-figure img { max-width: 180px; } }
 
-  /* ---------- Section heads ---------- */
-  .kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-  .sec-title { font-size: clamp(24px, 3vw, 30px); font-weight: 700; margin: 0 0 14px; }
-  .sec-lede { color: var(--ink-muted); font-size: 16px; max-width: 640px; margin: 0 0 40px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-anim { animation: riseIn 0.55s ease both; }
+    .hero-anim:nth-child(1) { animation-delay: 0s; }
+    .hero-anim:nth-child(2) { animation-delay: 0.05s; }
+    .hero-anim:nth-child(3) { animation-delay: 0.1s; }
+    .hero-anim:nth-child(4) { animation-delay: 0.15s; }
+    .hero-anim:nth-child(5) { animation-delay: 0.2s; }
+    .hero-anim:nth-child(6) { animation-delay: 0.25s; }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  }
+
+  /* ---------- Outcomes stat row ---------- */
+  .outcomes-kicker { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: 0.08em; color: var(--ink-faint); text-transform: uppercase; margin-bottom: 14px; }
+  .stat-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .stat-cell { display: flex; flex-direction: column-reverse; gap: 6px; padding: 20px 18px; border-left: 1px solid var(--line); }
+  .stat-cell:first-child { border-left: none; }
+  .stat-label { font-size: 12px; color: var(--ink-faint); line-height: 1.35; }
+  .stat-num { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 29px; font-variant-numeric: tabular-nums; }
+  .stat-num--outcome { color: var(--outcome); }
+  @media (max-width: 640px) { .stat-row { grid-template-columns: repeat(2, 1fr); } .stat-cell:nth-child(3) { border-left: none; } }
+
+  /* ---------- Section rail + heads ---------- */
+  .sec-grid { display: grid; grid-template-columns: 26px 1fr; gap: 22px; }
+  @media (max-width: 480px) { .sec-grid { grid-template-columns: 18px 1fr; gap: 14px; } }
+  .rail { position: relative; border-right: 2px solid var(--line); }
+  .node {
+    position: absolute; top: 2px; left: 50%; transform: translateX(-50%);
+    width: 25px; height: 25px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  @media (max-width: 480px) { .node { width: 18px; height: 18px; font-size: 9px; } }
+  .sec-head h2 { font-size: clamp(21px, 3vw, 27px); font-weight: 700; margin: 0 0 8px; }
+  .sec-lede { color: var(--ink-soft); font-size: 14.5px; max-width: 60ch; margin: 0 0 32px; }
 
   /* ---------- About ---------- */
-  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 44px; align-items: start; }
-  @media (max-width: 780px) { .about-grid { grid-template-columns: 1fr; } }
-  .about-grid p { color: var(--ink-muted); margin: 0 0 16px; }
-  .pillars { display: grid; gap: 14px; }
-  .pillar { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-grid p { color: var(--ink-soft); margin: 0 0 15px; }
+  .pillars { display: flex; flex-direction: column; gap: 14px; }
+  .pillar { padding: 15px 16px; border: 1px solid var(--line); border-radius: 10px; }
   .pillar b { display: block; font-size: 14px; margin-bottom: 3px; }
-  .pillar span { font-size: 13.5px; color: var(--ink-muted); }
+  .pillar span { font-size: 13px; color: var(--ink-soft); }
 
-  /* ---------- Experience ---------- */
-  .exp-item {
-    border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
-    padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow);
+  /* ---------- Experience: Problem / Approach / Outcome ---------- */
+  .role { padding-block: 30px; border-top: 1px solid var(--line); }
+  .role:last-child { padding-bottom: 4px; }
+  .role-top { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  .role-top h3 { font-size: 18px; font-weight: 700; margin: 0 0 3px; }
+  .role-co { font-size: 14px; color: var(--ink-soft); }
+  .role-dates { font-size: 12.5px; color: var(--ink-faint); text-align: right; white-space: nowrap; }
+  .pao-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 14px; }
+  @media (max-width: 700px) { .pao-grid { grid-template-columns: 1fr; } }
+  .pao-label { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 7px; }
+  .pao.problem .pao-label { color: var(--ink-faint); }
+  .pao.approach .pao-label { color: var(--accent); }
+  .pao.outcome .pao-label { color: var(--outcome); }
+  .pao p { margin: 0; font-size: 13.8px; color: var(--ink-soft); }
+  .pao.outcome { background: var(--outcome-soft); border-radius: 10px; padding: 12px 14px; margin: -12px -14px 2px; }
+  .pao.outcome p { color: var(--ink); font-weight: 600; }
+  details.more { margin-top: 2px; }
+  details.more summary {
+    cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--accent);
   }
-  .exp-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
-  .exp-role { font-family: "Sora", sans-serif; font-weight: 700; font-size: 17px; }
-  .exp-co { color: var(--accent); font-weight: 600; font-size: 14.5px; }
-  .exp-dates { font-size: 13.5px; color: var(--ink-soft); white-space: nowrap; }
-  .exp-summary { color: var(--ink-muted); font-size: 15px; margin: 6px 0 10px; }
-  details.case { margin-top: 6px; }
-  details.case summary {
-    cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px;
-    font-size: 13.5px; font-weight: 600; color: var(--accent);
-  }
-  details.case summary::-webkit-details-marker { display: none; }
-  details.case summary::after { content: "\2193"; font-size: 11px; transition: transform 0.15s ease; }
-  details.case[open] summary::after { transform: rotate(180deg); }
-  details.case ul { margin: 14px 0 4px; padding-left: 20px; color: var(--ink-muted); font-size: 14.5px; }
-  details.case li { margin-bottom: 6px; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::after { content: "\2193"; font-size: 10px; transition: transform 0.15s ease; }
+  details.more[open] summary::after { transform: rotate(180deg); }
+  details.more ul { margin: 14px 0 2px; padding-left: 20px; color: var(--ink-soft); font-size: 13.8px; }
+  details.more li { margin-bottom: 8px; }
 
   /* ---------- Skills ---------- */
-  .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-  @media (max-width: 700px) { .skill-groups { grid-template-columns: 1fr; } }
-  .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
-  .skill-group h3 { font-size: 14.5px; margin: 0 0 12px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { font-size: 13px; background: var(--chip-bg); color: var(--ink-muted); padding: 6px 12px; border-radius: 8px; }
+  .skill-block { margin-bottom: 24px; }
+  .skill-block:last-child { margin-bottom: 0; }
+  .skill-block h3 { font-size: 14px; font-weight: 700; margin: 0 0 12px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-size: 13px; color: var(--ink-soft); background: var(--paper-raised); border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; }
 
   /* ---------- Credentials ---------- */
-  .cred-list { display: grid; gap: 12px; }
-  .cred { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-  .cred:last-child { border-bottom: none; }
+  .cred-list { display: flex; flex-direction: column; }
+  .cred { display: flex; justify-content: space-between; gap: 16px; padding-block: 15px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .cred:last-child { border-bottom: 1px solid var(--line); }
   .cred-name { font-weight: 600; font-size: 14.5px; }
-  .cred-org { font-size: 13.5px; color: var(--ink-muted); }
-  .cred-date { font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+  .cred-org { font-size: 13px; color: var(--ink-soft); }
+  .cred-date { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   /* ---------- Recommendations ---------- */
-  .rec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  @media (max-width: 860px) { .rec-grid { grid-template-columns: 1fr; } }
-  .rec-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; box-shadow: var(--shadow); }
-  .rec-quote { font-size: 14.5px; color: var(--ink-muted); margin: 0 0 16px; }
-  .rec-quote::before { content: "\201C"; color: var(--accent); font-size: 22px; font-family: Georgia, serif; }
-  .rec-name { font-weight: 700; font-size: 14px; }
-  .rec-role { font-size: 12.5px; color: var(--ink-soft); }
+  .rec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .rec-grid { grid-template-columns: 1fr; } }
+  .rec-card { background: var(--paper-raised); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .rec-card p { font-size: 13.8px; color: var(--ink-soft); margin: 0 0 16px; }
+  .rec-name { font-weight: 700; font-size: 13.5px; }
+  .rec-role { font-size: 12px; color: var(--ink-faint); }
 
-  /* ---------- Contact / footer ---------- */
-  .contact-band { background: var(--navy-deep); color: #F5F8FA; }
-  .contact-band .sec-title { color: #fff; }
-  .contact-band .sec-lede { color: #B9C8D9; }
-  .contact-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
-  .note {
-    font-size: 13.5px; color: #93A3B8; border-top: 1px solid rgba(255,255,255,0.12);
-    padding-top: 18px; margin-top: 8px; max-width: 620px;
-  }
-  footer.site-foot {
-    background: var(--navy-deep); color: #7F8CA0; font-size: 13px;
-    border-top: 1px solid rgba(255,255,255,0.08); padding-block: 20px;
-  }
-  footer.site-foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-  footer.site-foot a { color: #B9C8D9; text-decoration: none; }
+  /* ---------- Contact ---------- */
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 20px; }
+  .sign-note { font-size: 13px; color: var(--ink-faint); border-top: 1px solid var(--line); padding-top: 18px; margin-top: 8px; max-width: 64ch; }
+
+  /* ---------- Footer ---------- */
+  .site-foot { border-top: 1px solid var(--line); padding-block: 20px; }
+  .site-foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--ink-faint); }
+  .site-foot a { text-decoration: none; }
+  .site-foot a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
 
-
-<nav class="nav">
-  <div class="wrap">
-    <div class="nav-name">Vignesh Neelamegan</div>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <span class="brand">Vignesh Neelamegan</span>
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
       <a href="#recommendations">Recommendations</a>
       <a href="#contact">Contact</a>
     </div>
@@ -314,345 +270,328 @@
 </nav>
 
 <header class="hero">
-  <div class="hero-glow g1"></div>
-  <div class="hero-glow g2"></div>
-  <div class="wrap">
-    <div class="hero-flex">
-      <div class="hero-inner">
-        <div class="eyebrow">Product &middot; AI &middot; Regulatory Technology</div>
-        <h1>Turning regulatory complexity into <span>AI-enabled products</span>.</h1>
-        <p class="lede">Senior Product Owner with 14+ years leading enterprise transformation across pharma, healthcare, logistics, and regulatory technology &mdash; currently automating regulatory reporting and designing AI-enabled clinical supply chain processes at GSK.</p>
-        <div class="hero-meta">
-          <span class="pill">Stevenage, UK</span>
-          <span class="pill">Open to new opportunities</span>
-          <span class="pill">GxP &middot; SAFe &middot; Agile</span>
-        </div>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#contact">Get in touch</a>
-          <a class="btn btn-outline" id="cvDownload" href="Vignesh_Neelamegan_CV.docx" download>Download CV</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/vigneshneelamegan/" target="_blank" rel="noopener">View LinkedIn</a>
-        </div>
+  <div class="wrap hero-grid">
+    <div class="hero-main">
+      <div class="hero-kicker hero-anim">Business Analyst &middot; Product Owner</div>
+      <h1 class="hero-anim">Vignesh<br>Neelamegan</h1>
+      <p class="hero-role hero-anim">I solve business problems, optimise the processes behind them, and build the products that make the fix stick.</p>
+      <p class="hero-lede hero-anim">14+ years turning ambiguous business problems into working products and automated processes &mdash; across pharma, healthcare, logistics, and regulatory technology. Currently automating regulatory reporting at GSK and designing its clinical supply chain target state on SAP.</p>
+
+      <div class="flow-diagram hero-anim">
+        <div class="flow-node"><span class="mono">Problem</span><span class="flow-dot problem"></span></div>
+        <span class="flow-arrow">&#8594;</span>
+        <div class="flow-node"><span class="mono">Approach</span><span class="flow-dot approach"></span></div>
+        <span class="flow-arrow">&#8594;</span>
+        <div class="flow-node"><span class="mono">Outcome</span><span class="flow-dot outcome"></span></div>
       </div>
-      <div class="hero-photo">
-        <img src="photo.jpg" alt="Vignesh Neelamegan" width="176" height="176">
+
+      <div class="hero-meta-row hero-anim">
+        <span class="meta-tag">Stevenage, UK</span>
+        <span class="meta-tag">BCS &middot; SAFe &middot; CSPO &middot; Anthropic &middot; MBA</span>
+        <span class="meta-tag meta-tag--accent">Open to new opportunities</span>
+      </div>
+      <div class="hero-actions hero-anim">
+        <a class="btn btn-solid" href="#contact">Get in touch</a>
+        <a class="btn btn-line" id="cvDownload" href="Vignesh_Neelamegan_CV.docx" download>Download CV</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/vigneshneelamegan/" target="_blank" rel="noopener">View LinkedIn</a>
       </div>
     </div>
+    <figure class="hero-figure hero-anim">
+      <img src="photo.jpg" alt="Portrait of Vignesh Neelamegan" width="600" height="750">
+      <figcaption>Stevenage, UK</figcaption>
+    </figure>
   </div>
 </header>
 
 <div class="wrap">
-  <div class="stats">
-    <div class="stat reveal"><div class="num">14+</div><div class="label">Years in enterprise transformation</div></div>
-    <div class="stat reveal"><div class="num">60%</div><div class="label">Of GSK's regulatory reports automated</div></div>
-    <div class="stat reveal"><div class="num">5</div><div class="label">Countries delivered in</div></div>
-    <div class="stat reveal"><div class="num">4</div><div class="label">Industries: pharma, health, logistics, RegTech</div></div>
+  <div class="outcomes-kicker mono">Outcomes across roles</div>
+  <div class="stat-row">
+    <div class="stat-cell"><span class="stat-label">Years in enterprise transformation</span><span class="stat-num">14+</span></div>
+    <div class="stat-cell"><span class="stat-label">Of GSK&rsquo;s regulatory reports automated</span><span class="stat-num stat-num--outcome">60%</span></div>
+    <div class="stat-cell"><span class="stat-label">Countries delivered in</span><span class="stat-num">5</span></div>
+    <div class="stat-cell"><span class="stat-label">Industries: pharma, health, logistics, RegTech</span><span class="stat-num">4</span></div>
   </div>
 </div>
 
 <section id="about">
-  <div class="wrap">
-    <div class="kicker">About</div>
-    <h2 class="sec-title">From business analysis to AI-enabled product leadership</h2>
-    <div class="about-grid">
-      <div class="reveal">
-        <p>I'm a Senior Product Owner and Business Analysis leader who has spent 14+ years shaping and delivering complex enterprise transformation &mdash; across pharmaceutical, healthcare, logistics, supply chain, and regulatory technology.</p>
-        <p>My career has progressed from hands-on business analysis and international ERP implementations to product ownership, product strategy, and AI-enabled transformation. I specialise in translating complex business and compliance challenges into clear product strategies, future-state processes, and deliverable solutions.</p>
-        <p>In my current assignment, I support Regulatory Affairs Technology at GSK, where I help shape regulatory reporting automation &mdash; defining AI use cases, redesigning processes, and delivering high-fidelity prototypes, all while keeping GxP compliance and audit traceability intact.</p>
-        <p>Since September 2026 I have also been Lead Product Designer on an enterprise programme that maps the clinical manufacturing and clinical supply chain landscape to an SAP-based target state, using AI to analyse processes, find automation opportunities, and design custom agents that support the workflows.</p>
-      </div>
-      <div class="pillars">
-        <div class="pillar reveal"><b>Product leadership</b><span>Vision, roadmapping, prioritisation, backlog management, cross-functional delivery</span></div>
-        <div class="pillar reveal"><b>AI-enabled transformation</b><span>Identifying responsible AI opportunities and connecting them to measurable value</span></div>
-        <div class="pillar reveal"><b>Regulated delivery</b><span>GxP, validation, change control, audit readiness, controlled documentation</span></div>
-        <div class="pillar reveal"><b>Business analysis</b><span>Requirements engineering, process modelling, stakeholder facilitation</span></div>
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="node mono">01</div></div>
+    <div>
+      <div class="sec-head"><h2>About</h2></div>
+      <p class="sec-lede">At the core, I&rsquo;m a Business Analyst &mdash; I'm trained to find the real business problem underneath the request, and I stay close to delivery until it's actually solved.</p>
+      <div class="about-grid">
+        <div>
+          <p>I&rsquo;m a Senior Product Owner and Business Analysis leader who has spent 14+ years shaping and delivering complex enterprise transformation &mdash; across pharmaceutical, healthcare, logistics, supply chain, and regulatory technology. The thread through all of it is the same: understand the business problem properly, design the process that fixes it, and build the product or automation that makes it stick.</p>
+          <p>My career has progressed from hands-on business analysis and international ERP implementations to product ownership, product strategy, and AI-enabled transformation. I specialise in translating complex business and compliance challenges into clear product strategies, future-state processes, and deliverable solutions.</p>
+          <p>In my current assignment, I support Regulatory Affairs Technology at GSK, where I help shape regulatory reporting automation &mdash; defining AI use cases, redesigning processes, and delivering high-fidelity prototypes, all while keeping GxP compliance and audit traceability intact.</p>
+          <p>Since September 2026 I have also been Lead Product Designer on an enterprise programme that maps the clinical manufacturing and clinical supply chain landscape to an SAP-based target state, using AI to analyse processes, find automation opportunities, and design custom agents that support the workflows.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar"><b>Solving business problems</b><span>Requirements engineering, process modelling, stakeholder facilitation</span></div>
+          <div class="pillar"><b>Building valuable products</b><span>Product vision, roadmapping, prioritisation, backlog management</span></div>
+          <div class="pillar"><b>Optimising processes</b><span>Future-state design, change control, audit-readiness, compliance-driven delivery</span></div>
+          <div class="pillar"><b>Automating workflows</b><span>Identifying responsible AI and automation opportunities and connecting them to measurable value</span></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="experience" style="background:var(--surface-2);">
-  <div class="wrap">
-    <div class="kicker">Experience</div>
-    <h2 class="sec-title">Track record</h2>
-    <p class="sec-lede">Six roles, four industries, one thread: taking ambiguous, high-compliance problems and shipping products that measurably work. Expand any role for the full case study.</p>
+<section id="experience" style="background:var(--paper-raised);">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="node mono">02</div></div>
+    <div>
+      <div class="sec-head"><h2>Experience</h2></div>
+      <p class="sec-lede">Six roles, four industries, one method: find the real problem, design and deliver the fix, prove it with the outcome.</p>
 
-    <div class="exp-item reveal">
-      <div class="exp-head">
-        <div><span class="exp-role">Lead Product Designer</span> &middot; <span class="exp-co">Tata Consultancy Services (GSK)</span></div>
-        <div class="exp-dates">Sep 2026 &ndash; Present &middot; Stevenage, UK</div>
+      <div class="role">
+        <div class="role-top">
+          <div><h3>Lead Product Designer</h3><span class="role-co">Tata Consultancy Services (GSK)</span></div>
+          <div class="role-dates">Sep 2026 &ndash; Present<br>Stevenage, UK</div>
+        </div>
+        <div class="pao-grid">
+          <div class="pao problem"><span class="pao-label">Problem</span><p>The clinical manufacturing and clinical supply chain landscape needed to be understood end to end and mapped to an SAP-based target state (S/4HANA, ICSM, MDG, BRH).</p></div>
+          <div class="pao approach"><span class="pao-label">Approach</span><p>Used AI to analyse SOPs and build the as-is process, validated it in business workshops, designed the target state, mapped and analysed the gaps, and aligned solutions with the SAP, business, and technical teams.</p></div>
+          <div class="pao outcome"><span class="pao-label">Outcome</span><p>A validated end-to-end process baseline, a target state with gaps resolved through tested and documented solutions, and AI automation use cases with custom agents supporting the workflows.</p></div>
+        </div>
+        <details class="more">
+          <summary>Full detail</summary>
+          <ul>
+            <li>Joined an enterprise-level programme analysing the clinical manufacturing and clinical supply chain ecosystem and its business processes</li>
+            <li>Used AI capabilities to analyse current processes from SOPs and build the end-to-end as-is process, aligned with business users through workshops</li>
+            <li>Created a detailed target state with all capabilities extracted; took part in SAP product demos, represented the business, and raised process gaps</li>
+            <li>Mapped target state to current state, then gathered and analysed the gaps and built workable solutions, aligned with the SAP team, business, and technical team</li>
+            <li>Tested the process and the solution, and documented the agreed solution</li>
+            <li>Analysed detailed workflows to identify AI automation opportunities, created use cases, and worked with the technical team to design custom AI agents &mdash; then monitored and enhanced the agents and workflows</li>
+          </ul>
+        </details>
       </div>
-      <p class="exp-summary">Mapping clinical manufacturing and clinical supply chain processes to an SAP target state &mdash; using AI to accelerate the analysis and automate the workflows.</p>
-      <details class="case">
-        <summary>View case study</summary>
-        <ul>
-          <li>Joined an enterprise-level programme analysing the clinical manufacturing and clinical supply chain ecosystem, its business processes, and the target state on the SAP ecosystem (S/4HANA, ICSM, MDG, BRH)</li>
-          <li>Used AI capabilities to analyse current processes from SOPs and build the end-to-end as-is process, validated with business users through workshops</li>
-          <li>Created a detailed target state with all capabilities extracted; took part in SAP product demos, represented the business, and raised process gaps</li>
-          <li>Mapped target state to current state, then gathered and analysed the gaps and built workable solutions, aligned with the SAP team, business stakeholders, and the technical team</li>
-          <li>Tested the process and the solution, and documented the agreed solution</li>
-          <li>Analysed detailed workflows to identify AI automation opportunities, created use cases, and worked with the technical team to design custom AI agents &mdash; then monitored and enhanced the agents and workflows</li>
-        </ul>
-      </details>
-    </div>
 
-    <div class="exp-item reveal">
-      <div class="exp-head">
-        <div><span class="exp-role">Product Owner</span> &middot; <span class="exp-co">Tata Consultancy Services (GSK)</span></div>
-        <div class="exp-dates">Nov 2023 &ndash; Present &middot; Stevenage, UK</div>
+      <div class="role">
+        <div class="role-top">
+          <div><h3>Product Owner</h3><span class="role-co">Tata Consultancy Services (GSK)</span></div>
+          <div class="role-dates">Nov 2023 &ndash; Present<br>Stevenage, UK</div>
+        </div>
+        <div class="pao-grid">
+          <div class="pao problem"><span class="pao-label">Problem</span><p>GSK&rsquo;s regulatory reporting was largely manual, and needed automating without compromising GxP validation, explainability, or audit-readiness.</p></div>
+          <div class="pao approach"><span class="pao-label">Approach</span><p>Led discovery across Regulatory Affairs, Clinical, Quality, and Safety; defined and prioritised AI use cases against GxP requirements; built Figma prototypes and Power BI dashboards; produced GxP-compliant URS/SRS documentation.</p></div>
+          <div class="pao outcome"><span class="pao-label">Outcome</span><p>60% of dynamic and 25% of static regulatory reports automated.</p></div>
+        </div>
+        <details class="more">
+          <summary>Full detail</summary>
+          <ul>
+            <li>Automated 60% of dynamic and 25% of static regulatory reports using AI-assisted content generation and rule-based authoring</li>
+            <li>Led discovery across Regulatory Affairs, Clinical, Quality, and Safety using empathy mapping, fishbone analysis, and journey mapping to define the future-state operating model</li>
+            <li>Defined and prioritised AI use cases against GxP validation, explainability, and audit-readiness requirements</li>
+            <li>Built high-fidelity Figma prototypes to validate workflows early; produced Power BI dashboards for planning and dependency tracking</li>
+            <li>Produced GxP-compliant documentation (URS, SRS, system design) supporting a reusable regression automation framework</li>
+          </ul>
+        </details>
       </div>
-      <p class="exp-summary">Automating 60% of GSK's regulatory reporting with AI &mdash; without compromising GxP compliance.</p>
-      <details class="case">
-        <summary>View case study</summary>
-        <ul>
-          <li>Automated 60% of dynamic and 25% of static regulatory reports using AI-assisted content generation and rule-based authoring</li>
-          <li>Led discovery across Regulatory Affairs, Clinical, Quality, and Safety using empathy mapping, fishbone analysis, and journey mapping to define the future-state operating model</li>
-          <li>Defined and prioritised AI use cases against GxP validation, explainability, and audit-readiness requirements</li>
-          <li>Built high-fidelity Figma prototypes to validate workflows early; produced Power BI dashboards for planning and dependency tracking</li>
-          <li>Produced GxP-compliant documentation (URS, SRS, system design) supporting a reusable regression automation framework</li>
-          <li>Extended AI adoption into hands-on engineering delivery &mdash; using Microsoft Copilot and GitHub Copilot for code generation and review, and AI-agent workflows to build a Test Automation suite entirely using AI, cutting the effort needed to expand the regression framework</li>
-        </ul>
-      </details>
-    </div>
 
-    <div class="exp-item reveal">
-      <div class="exp-head">
-        <div><span class="exp-role">Product Owner</span> &middot; <span class="exp-co">Tata Consultancy Services (GSK)</span></div>
-        <div class="exp-dates">Apr 2021 &ndash; Oct 2023 &middot; Bengaluru, India</div>
+      <div class="role">
+        <div class="role-top">
+          <div><h3>Product Owner</h3><span class="role-co">Tata Consultancy Services (GSK)</span></div>
+          <div class="role-dates">Apr 2021 &ndash; Oct 2023<br>Bengaluru, India</div>
+        </div>
+        <div class="pao-grid">
+          <div class="pao problem"><span class="pao-label">Problem</span><p>Legacy clinical supply systems needed replacing with a validated platform across manufacturing, packaging, and distribution &mdash; without disrupting active clinical trials.</p></div>
+          <div class="pao approach"><span class="pao-label">Approach</span><p>Defined product vision, roadmap and backlog for the global transformation; led integration design across IRT/RTSM and enterprise systems; facilitated global workshops with SMEs, architects, Quality, and Validation teams.</p></div>
+          <div class="pao outcome"><span class="pao-label">Outcome</span><p>Clean cutover with no disruption to active trials; recognised by TCS as a &ldquo;Contextual Master&rdquo; (2022).</p></div>
+        </div>
+        <details class="more">
+          <summary>Full detail</summary>
+          <ul>
+            <li>Defined product vision, roadmap, and backlog for a global Clinical Trial Supply transformation spanning planning, forecasting, packaging/labelling, and distribution</li>
+            <li>Led integration design across IRT/RTSM and internal enterprise systems, ensuring GxP-aligned data flows</li>
+            <li>Facilitated global workshops with SMEs, architects, Quality, and Validation teams to align priorities</li>
+            <li>Delivered training, SOPs, and change management materials supporting cutover with no disruption to active trials</li>
+            <li>Recognised by TCS as a &ldquo;Contextual Master&rdquo; (2022) for the clinical trial supply chain rollout</li>
+          </ul>
+        </details>
       </div>
-      <p class="exp-summary">Replaced legacy clinical supply systems with a validated SaaS platform across manufacturing, packaging, and distribution.</p>
-      <details class="case">
-        <summary>View case study</summary>
-        <ul>
-          <li>Defined product vision, roadmap, and backlog for a global Clinical Trial Supply transformation spanning planning, forecasting, packaging/labelling, and distribution</li>
-          <li>Led integration design across IRT/RTSM and internal enterprise systems, ensuring GxP-aligned data flows</li>
-          <li>Facilitated global workshops with SMEs, architects, Quality, and Validation teams to align priorities</li>
-          <li>Delivered training, SOPs, and change management materials supporting cutover with no disruption to active trials</li>
-          <li>Recognised by TCS as a "Contextual Master" (2022) for the clinical trial supply chain rollout</li>
-        </ul>
-      </details>
-    </div>
 
-    <div class="exp-item reveal">
-      <div class="exp-head">
-        <div><span class="exp-role">Product Owner</span> &middot; <span class="exp-co">Ramco Systems (CKB Logistics)</span></div>
-        <div class="exp-dates">Nov 2020 &ndash; Apr 2021 &middot; Chennai, India</div>
+      <div class="role">
+        <div class="role-top">
+          <div><h3>Product Owner</h3><span class="role-co">Ramco Systems (CKB Logistics)</span></div>
+          <div class="role-dates">Nov 2020 &ndash; Apr 2021<br>Chennai, India</div>
+        </div>
+        <div class="pao-grid">
+          <div class="pao problem"><span class="pao-label">Problem</span><p>An Indonesian logistics operator needed a Transportation Management Solution delivered entirely remotely, during COVID-19 lockdown.</p></div>
+          <div class="pao approach"><span class="pao-label">Approach</span><p>Delivered the TMS through fully remote collaboration; introduced mobile-based order booking, automated fleet management, and compliance-driven driver safety features.</p></div>
+          <div class="pao outcome"><span class="pao-label">Outcome</span><p>25% increase in customer bookings and 15% revenue growth within six months of go-live.</p></div>
+        </div>
+        <details class="more">
+          <summary>Full detail</summary>
+          <ul>
+            <li>Delivered a Transportation Management Solution for an Indonesian logistics operator entirely through remote collaboration during lockdown</li>
+            <li>Introduced mobile-based order booking, automated fleet management, and compliance-driven driver safety features</li>
+            <li>Contributed to a 25% increase in customer bookings and 15% revenue growth within six months of go-live</li>
+          </ul>
+        </details>
       </div>
-      <p class="exp-summary">Delivered a fully remote logistics platform during COVID-19 &mdash; 25% more bookings, 15% revenue growth in six months.</p>
-      <details class="case">
-        <summary>View case study</summary>
-        <ul>
-          <li>Delivered a Transportation Management Solution for an Indonesian logistics operator entirely through remote collaboration during lockdown</li>
-          <li>Introduced mobile-based order booking, automated fleet management, and compliance-driven driver safety features</li>
-          <li>Contributed to a 25% increase in customer bookings and 15% revenue growth within six months of go-live</li>
-        </ul>
-      </details>
-    </div>
 
-    <div class="exp-item reveal">
-      <div class="exp-head">
-        <div><span class="exp-role">Product Owner</span> &middot; <span class="exp-co">Accenture</span></div>
-        <div class="exp-dates">Feb 2018 &ndash; Oct 2020 &middot; Bengaluru, India</div>
+      <div class="role">
+        <div class="role-top">
+          <div><h3>Product Owner</h3><span class="role-co">Accenture</span></div>
+          <div class="role-dates">Feb 2018 &ndash; Oct 2020<br>Bengaluru, India</div>
+        </div>
+        <div class="pao-grid">
+          <div class="pao problem"><span class="pao-label">Problem</span><p>A US healthcare benefits platform serving millions of citizens was facing delivery delays and quality issues.</p></div>
+          <div class="pao approach"><span class="pao-label">Approach</span><p>Took over the programme; introduced structured Agile practices, stronger QA, and clearer governance; applied Design Thinking, journey mapping, and persona analysis.</p></div>
+          <div class="pao outcome"><span class="pao-label">Outcome</span><p>Stabilised delivery predictability, directly contributing to the client awarding additional work.</p></div>
+        </div>
+        <details class="more">
+          <summary>Full detail</summary>
+          <ul>
+            <li>Took over a programme facing delivery delays and quality issues; introduced structured Agile practices, stronger QA, and clearer governance</li>
+            <li>Delivered new benefits programmes (TANF, Medicaid, Medicare, SNAP, Child Care) across multiple US states</li>
+            <li>Applied Design Thinking, journey mapping, and persona analysis to improve service relevance</li>
+            <li>Stabilised delivery predictability, directly contributing to the client awarding additional work</li>
+          </ul>
+        </details>
       </div>
-      <p class="exp-summary">Turned around a failing US healthcare benefits platform serving millions of citizens across multiple states.</p>
-      <details class="case">
-        <summary>View case study</summary>
-        <ul>
-          <li>Took over a programme facing delivery delays and quality issues; introduced structured Agile practices, stronger QA, and clearer governance</li>
-          <li>Delivered new benefits programmes (TANF, Medicaid, Medicare, SNAP, Child Care) across multiple US states</li>
-          <li>Applied Design Thinking, journey mapping, and persona analysis to improve service relevance</li>
-          <li>Stabilised delivery predictability, directly contributing to the client awarding additional work</li>
-        </ul>
-      </details>
-    </div>
 
-    <div class="exp-item reveal">
-      <div class="exp-head">
-        <div><span class="exp-role">Business Analyst &rarr; Senior BA &rarr; Product Owner</span> &middot; <span class="exp-co">MSC Mediterranean Shipping Company</span></div>
-        <div class="exp-dates">Aug 2012 &ndash; Jan 2018 &middot; Chennai, India</div>
+      <div class="role">
+        <div class="role-top">
+          <div><h3>Business Analyst &rarr; Senior BA &rarr; Product Owner</h3><span class="role-co">MSC Mediterranean Shipping Company</span></div>
+          <div class="role-dates">Aug 2012 &ndash; Jan 2018<br>Chennai, India</div>
+        </div>
+        <div class="pao-grid">
+          <div class="pao problem"><span class="pao-label">Problem</span><p>MSC needed consistent ERP rollouts and standardised processes across multiple international regions.</p></div>
+          <div class="pao approach"><span class="pao-label">Approach</span><p>Delivered ERP implementations across Georgia, Cambodia, Djibouti, and South Africa; led global analysis for MSC&rsquo;s Unified Global Platform initiative; owned the Intermodal Transportation workstream.</p></div>
+          <div class="pao outcome"><span class="pao-label">Outcome</span><p>20&ndash;30% revenue growth through improved resource utilisation; progressed Business Analyst to Product Owner in 5.5 years.</p></div>
+        </div>
+        <details class="more">
+          <summary>Full detail</summary>
+          <ul>
+            <li>Delivered ERP implementations across Georgia, Cambodia, Djibouti, and South Africa &mdash; requirements, process design, testing, training</li>
+            <li>Led global analysis for MSC&rsquo;s Unified Global Platform initiative, standardising processes across regions</li>
+            <li>Owned the Intermodal Transportation workstream (2016&ndash;2018), defining product vision for a global road/rail/barge platform</li>
+            <li>Contributed to 20&ndash;30% revenue growth through improved resource utilisation and modernised shipping operations</li>
+          </ul>
+        </details>
       </div>
-      <p class="exp-summary">Progressed Business Analyst to Product Owner in 5.5 years across four international ERP rollouts.</p>
-      <details class="case">
-        <summary>View case study</summary>
-        <ul>
-          <li>Delivered ERP implementations across Georgia, Cambodia, Djibouti, and South Africa &mdash; requirements, process design, testing, training</li>
-          <li>Led global analysis for MSC's Unified Global Platform initiative, standardising processes across regions</li>
-          <li>Owned the Intermodal Transportation workstream (2016&ndash;2018), defining product vision for a global road/rail/barge platform</li>
-          <li>Contributed to 20&ndash;30% revenue growth through improved resource utilisation and modernised shipping operations</li>
-        </ul>
-      </details>
     </div>
   </div>
 </section>
 
 <section id="skills">
-  <div class="wrap">
-    <div class="kicker">Skills</div>
-    <h2 class="sec-title">What I bring to a product</h2>
-    <div class="skill-groups">
-      <div class="skill-group reveal">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="node mono">03</div></div>
+    <div>
+      <div class="sec-head"><h2>Skills</h2></div>
+      <p class="sec-lede">What I bring to a product.</p>
+
+      <div class="skill-block">
+        <h3>Business Analysis &amp; Problem-Solving</h3>
+        <div class="tag-row">
+          <span class="tag">Requirements Engineering</span><span class="tag">Process Modelling</span>
+          <span class="tag">Fit-Gap Analysis</span>
+          <span class="tag">Stakeholder Facilitation</span><span class="tag">Root-Cause Analysis</span>
+        </div>
+      </div>
+      <div class="skill-block">
         <h3>Product Leadership</h3>
-        <div class="chips">
-          <span class="chip">Product Strategy</span><span class="chip">Roadmapping</span>
-          <span class="chip">Backlog Management</span><span class="chip">Sprint Planning</span>
-          <span class="chip">Product Vision</span><span class="chip">Prioritisation</span>
+        <div class="tag-row">
+          <span class="tag">Product Strategy</span><span class="tag">Roadmapping</span>
+          <span class="tag">Backlog Management</span><span class="tag">Sprint Planning</span>
+          <span class="tag">Product Vision</span><span class="tag">Prioritisation</span>
         </div>
       </div>
-      <div class="skill-group reveal">
-        <h3>AI &amp; Automation</h3>
-        <div class="chips">
-          <span class="chip">AI Use-Case Definition</span><span class="chip">Responsible AI</span>
-          <span class="chip">Process Automation</span><span class="chip">Generative AI Tools</span>
-          <span class="chip">AI Agent Design</span><span class="chip">Prompt Engineering</span>
+      <div class="skill-block">
+        <h3>Process Optimisation &amp; Automation</h3>
+        <div class="tag-row">
+          <span class="tag">AI Use-Case Definition</span><span class="tag">Responsible AI</span>
+          <span class="tag">Process Automation</span><span class="tag">Generative AI Tools</span>
+          <span class="tag">AI Agent Design</span><span class="tag">Prompt Engineering</span>
         </div>
       </div>
-      <div class="skill-group reveal">
+      <div class="skill-block">
         <h3>Regulated Delivery</h3>
-        <div class="chips">
-          <span class="chip">GxP</span><span class="chip">Validation</span>
-          <span class="chip">Change Control</span><span class="chip">Audit Readiness</span>
-          <span class="chip">Compliance-Driven Design</span>
+        <div class="tag-row">
+          <span class="tag">GxP</span><span class="tag">Validation</span>
+          <span class="tag">Change Control</span><span class="tag">Audit Readiness</span>
+          <span class="tag">Compliance-Driven Design</span>
         </div>
       </div>
-      <div class="skill-group reveal">
-        <h3>Business Analysis &amp; Tools</h3>
-        <div class="chips">
-          <span class="chip">Requirements Engineering</span><span class="chip">Process Modelling</span>
-          <span class="chip">Fit-Gap Analysis</span><span class="chip">SAP S/4HANA</span>
-          <span class="chip">Figma</span><span class="chip">Power BI</span><span class="chip">JIRA</span>
-          <span class="chip">Confluence</span><span class="chip">SAFe</span><span class="chip">Scrum</span>
+      <div class="skill-block">
+        <h3>Tools</h3>
+        <div class="tag-row">
+          <span class="tag">SAP S/4HANA</span><span class="tag">Figma</span><span class="tag">Power BI</span><span class="tag">JIRA</span>
+          <span class="tag">Confluence</span><span class="tag">SAFe</span><span class="tag">Scrum</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section style="background:var(--surface-2);">
-  <div class="wrap">
-    <div class="kicker">Certifications &amp; Education</div>
-    <h2 class="sec-title">Credentials</h2>
-    <div class="cred-list">
-      <div class="cred reveal"><div><div class="cred-name"><a href="https://www.credly.com/badges/da1fc8c3-6d66-4a6a-82e8-b997189d867b" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Claude Certified Associate &ndash; Foundations</a></div><div class="cred-org">Anthropic &middot; valid to Dec 2027</div></div><div class="cred-date">2026</div></div>
-      <div class="cred reveal"><div><div class="cred-name">BCS Practitioner Certificate in Business Analysis Practice</div><div class="cred-org">BCS, The Chartered Institute for IT</div></div><div class="cred-date">2026</div></div>
-      <div class="cred reveal"><div><div class="cred-name">Certified SAFe&reg; 5 Practitioner</div><div class="cred-org">Scaled Agile, Inc.</div></div><div class="cred-date">2021</div></div>
-      <div class="cred reveal"><div><div class="cred-name">Certified Scrum Product Owner (CSPO)</div><div class="cred-org">Scrum Alliance</div></div><div class="cred-date">2019</div></div>
-      <div class="cred reveal"><div><div class="cred-name">MBA, Information Technology</div><div class="cred-org">Annamalai University</div></div><div class="cred-date">2023</div></div>
-      <div class="cred reveal"><div><div class="cred-name">B.E., Electrical, Electronics &amp; Communications Engineering</div><div class="cred-org">Anna University</div></div><div class="cred-date">2011</div></div>
+<section id="credentials" style="background:var(--paper-raised);">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="node mono">04</div></div>
+    <div>
+      <div class="sec-head"><h2>Credentials</h2></div>
+      <p class="sec-lede">Educated, certified, and qualified for the work &mdash; not just experienced at it.</p>
+      <div class="cred-list">
+        <div class="cred"><div><div class="cred-name"><a href="https://www.credly.com/badges/da1fc8c3-6d66-4a6a-82e8-b997189d867b" target="_blank" rel="noopener" style="text-decoration:none;">Claude Certified Associate &ndash; Foundations</a></div><div class="cred-org">Anthropic &middot; valid to Dec 2027</div></div><div class="cred-date mono">2026</div></div>
+        <div class="cred"><div><div class="cred-name">BCS Practitioner Certificate in Business Analysis Practice</div><div class="cred-org">BCS, The Chartered Institute for IT</div></div><div class="cred-date mono">2026</div></div>
+        <div class="cred"><div><div class="cred-name">Certified SAFe&reg; 5 Practitioner</div><div class="cred-org">Scaled Agile, Inc.</div></div><div class="cred-date mono">2021</div></div>
+        <div class="cred"><div><div class="cred-name">Certified Scrum Product Owner (CSPO)</div><div class="cred-org">Scrum Alliance</div></div><div class="cred-date mono">2019</div></div>
+        <div class="cred"><div><div class="cred-name">MBA, Information Technology</div><div class="cred-org">Annamalai University</div></div><div class="cred-date mono">2023</div></div>
+        <div class="cred"><div><div class="cred-name">B.E., Electrical, Electronics &amp; Communications Engineering</div><div class="cred-org">Anna University</div></div><div class="cred-date mono">2011</div></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="recommendations">
-  <div class="wrap">
-    <div class="kicker">Recommendations</div>
-    <h2 class="sec-title">What colleagues say</h2>
-    <div class="rec-grid">
-      <div class="rec-card reveal">
-        <p class="rec-quote">His insights were instrumental as we advanced the clinical supply chain programme &mdash; his collaborative approach and deep domain knowledge made him a valuable asset to the team.</p>
-        <div class="rec-name">Babita Kumar</div>
-        <div class="rec-role">Healthcare &amp; Regulated Sectors Specialist, GSK</div>
-      </div>
-      <div class="rec-card reveal">
-        <p class="rec-quote">A unique ability to balance stakeholder needs while keeping the team focused on a clear product vision. I wholeheartedly recommend Vignesh for any future roles in product management or leadership.</p>
-        <div class="rec-name">Antonia Jones</div>
-        <div class="rec-role">Agile Transformation Consultant, GSK</div>
-      </div>
-      <div class="rec-card reveal">
-        <p class="rec-quote">He consistently delivered results, turning his hand to different areas, understanding the issue, and delivering with minimal impact to customers, clients, or the business.</p>
-        <div class="rec-name">Jon N.</div>
-        <div class="rec-role">Agile Delivery Manager, GSK</div>
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="node mono">05</div></div>
+    <div>
+      <div class="sec-head"><h2>Recommendations</h2></div>
+      <p class="sec-lede">What colleagues say.</p>
+      <div class="rec-grid">
+        <div class="rec-card">
+          <p>&ldquo;His insights were instrumental as we advanced the clinical supply chain programme &mdash; his collaborative approach and deep domain knowledge made him a valuable asset to the team.&rdquo;</p>
+          <div class="rec-name">Babita Kumar</div>
+          <div class="rec-role">Healthcare &amp; Regulated Sectors Specialist, GSK</div>
+        </div>
+        <div class="rec-card">
+          <p>&ldquo;A unique ability to balance stakeholder needs while keeping the team focused on a clear product vision. I wholeheartedly recommend Vignesh for any future roles in product management or leadership.&rdquo;</p>
+          <div class="rec-name">Antonia Jones</div>
+          <div class="rec-role">Agile Transformation Consultant, GSK</div>
+        </div>
+        <div class="rec-card">
+          <p>&ldquo;He consistently delivered results, turning his hand to different areas, understanding the issue, and delivering with minimal impact to customers, clients, or the business.&rdquo;</p>
+          <div class="rec-name">Jon N.</div>
+          <div class="rec-role">Agile Delivery Manager, GSK</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact-band">
-  <div class="wrap">
-    <div class="kicker" style="color:#6EE7D8;">Contact</div>
-    <h2 class="sec-title">Let's talk about product, AI, or your next role</h2>
-    <p class="sec-lede">Open to Senior Product Owner, Product Manager, AI Transformation Product Manager, Regulatory Technology Product Manager, and Principal Business Analyst roles across the UK.</p>
-    <div class="contact-actions reveal">
-      <a class="btn btn-primary" href="mailto:vigneshneelamegan@gmail.com">Email me</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/vigneshneelamegan/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+<section id="contact" style="background:var(--paper-raised);">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="node mono">06</div></div>
+    <div>
+      <div class="sec-head"><h2>Contact</h2></div>
+      <p class="sec-lede">Open to Senior Product Owner, Product Manager, AI Transformation Product Manager, Regulatory Technology Product Manager, and Principal Business Analyst roles across the UK.</p>
+      <div class="contact-actions">
+        <a class="btn btn-solid" href="mailto:vigneshneelamegan@gmail.com">Email me</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/vigneshneelamegan/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+      <p class="sign-note">Currently based in Stevenage, UK. New UK roles would require employer-sponsored Skilled Worker visa sponsorship (previously sponsored) &mdash; happy to discuss details directly.</p>
     </div>
-    <p class="note">Currently based in Stevenage, UK. New UK roles would require employer-sponsored Skilled Worker visa sponsorship (previously sponsored) &mdash; happy to discuss details directly.</p>
   </div>
 </section>
 
 <footer class="site-foot">
-  <div class="wrap">
+  <div class="wrap site-foot-inner">
     <span>&copy; 2026 Vignesh Neelamegan</span>
     <a href="mailto:vigneshneelamegan@gmail.com">vigneshneelamegan@gmail.com</a>
   </div>
 </footer>
-
-<script>
-(function () {
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
-  } else {
-    var counters = new Map();
-    revealEls.forEach(function (el) {
-      var key = el.parentElement;
-      var idx = counters.get(key) || 0;
-      el.style.transitionDelay = Math.min(idx * 70, 420) + 'ms';
-      counters.set(key, idx + 1);
-    });
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
-    revealEls.forEach(function (el) { io.observe(el); });
-  }
-
-  // Stat count-up on first reveal
-  var statNums = document.querySelectorAll('.stat .num');
-  var statsAnimated = false;
-
-  function animateStats() {
-    if (statsAnimated) return;
-    statsAnimated = true;
-    statNums.forEach(function (el) {
-      var match = el.textContent.trim().match(/^(\d+)(.*)$/);
-      if (!match) return;
-      var target = parseInt(match[1], 10);
-      var suffix = match[2] || '';
-      if (reduceMotion) { el.textContent = target + suffix; return; }
-      var duration = 1100;
-      var startTime = null;
-      function step(ts) {
-        if (!startTime) startTime = ts;
-        var progress = Math.min((ts - startTime) / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(eased * target) + suffix;
-        if (progress < 1) requestAnimationFrame(step);
-        else el.textContent = target + suffix;
-      }
-      requestAnimationFrame(step);
-    });
-  }
-
-  var statsEl = document.querySelector('.stats');
-  if (statsEl && 'IntersectionObserver' in window) {
-    var statsIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { animateStats(); statsIo.disconnect(); }
-      });
-    }, { threshold: 0.4 });
-    statsIo.observe(statsEl);
-  } else {
-    animateStats();
-  }
-})();
-</script>
 
 </body>
 </html>
